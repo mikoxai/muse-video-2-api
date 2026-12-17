@@ -1,4 +1,4 @@
-// Node 24+. Quote the opening shot for free, or pass --submit RUN_ID EXTENSION_MAX_USD.
+// Node 24+. Quote the opening shot for free, or set OPENING_MAX_USD and pass --submit RUN_ID EXTENSION_MAX_USD.
 const API = "https://vidlab.ai/v1";
 const model = "muse-video-2";
 const duration = 10;
@@ -20,6 +20,7 @@ async function runShot(input: object, budget: number, idempotencyKey?: string) {
   const { price_usd } = await request<{ price_usd: number }>("/estimate", {}, body);
   console.log("Quote in USD:", price_usd);
   if (!idempotencyKey) return;
+  if (!Number.isFinite(budget) || budget <= 0) throw new Error("Set a positive spending limit before submitting. Check OPENING_MAX_USD.");
   if (!Number.isFinite(price_usd) || price_usd <= 0 || price_usd > budget) {
     throw new Error(`Outside the USD ${budget} budget. This shot was not submitted.`);
   }
@@ -49,7 +50,7 @@ async function main() {
   const video = await runShot({
     prompt: "Track a courier sprinting down a rainy alley. Footsteps splash in puddles.",
     resolution: "720p", aspect_ratio: "16:9", duration,
-  }, 0.30, runId ? `muse-open-${runId}` : undefined);
+  }, Number(process.env.OPENING_MAX_USD), runId ? `muse-open-${runId}` : undefined);
   if (!video) return;
 
   // The extension can bill for both the input clip and the new footage.

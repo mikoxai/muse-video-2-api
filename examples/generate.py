@@ -1,5 +1,6 @@
-"""Quote a ten-second shot for free. Pass --submit RUN_ID to pay up to $0.30."""
+"""Quote a ten-second shot for free. To pay, set OPENING_MAX_USD and pass --submit RUN_ID."""
 import argparse
+import math
 import os
 import re
 from pathlib import Path
@@ -31,9 +32,9 @@ def main():
     if not args.submit:
         return
 
-    # The verified text rate is $0.03/s. Stop if the live quote is higher.
-    if not 0 < price <= 0.30:
-        raise SystemExit("Outside the USD 0.30 budget. Nothing submitted.")
+    budget = float(os.environ.get("OPENING_MAX_USD") or "0")
+    if not math.isfinite(budget) or not 0 < price <= budget:
+        raise SystemExit("Set OPENING_MAX_USD to an approved amount covering the quote. Nothing submitted.")
     auth = {"Authorization": f"Bearer {os.environ['VIDLAB_API_KEY']}"}
     response = requests.post(
         f"{API}/generations",
