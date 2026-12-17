@@ -8,7 +8,7 @@ Production code examples, multi-shot clip-chaining helpers, Arena #1 benchmarks,
 
 ## Cheap Muse Video API | Budget a batch in USD
 
-VidLab has announced $0.03/s for 720p text-to-video. During rollout, the live quote may be higher. Check it before generating. For a 10-second text-to-video clip, the announced VidLab cost is $0.30 versus $0.80 on fal.ai. That saves $0.50 per clip, or 62.5%. [Check fal.ai pricing](https://fal.ai/models/meta/muse-video-2/text-to-video). A short test at 4 seconds uses 60% fewer billable seconds than a 10-second test. A successful take still counts if you discard it.
+VidLab charges $0.03/s for 720p text-to-video. Verified with five free API estimates on December 17, 2026. For a 10-second text-to-video clip, the VidLab cost is $0.30 versus $0.80 on fal.ai. That saves $0.50 per clip, or 62.5%. [Check fal.ai pricing](https://fal.ai/models/meta/muse-video-2/text-to-video). A short test at 4 seconds uses 60% fewer billable seconds than a 10-second test. A successful take still counts if you discard it.
 
 [Estimate cost per approved clip](https://musevideo2api.com/cheap-muse-video-2-api/#budget) · [JSON price examples](https://musevideo2api.com/muse-video-2-prices.json) · [Download CSV](https://musevideo2api.com/muse-video-2-prices.csv)
 
@@ -30,7 +30,7 @@ Run `python3 examples/quote.py` to check current VidLab prices without an API ke
 
 | Provider | Best For | Billing & Reliability | Link |
 | :--- | :--- | :--- | :--- |
-| **VidLab API** *(Recommended for enterprises & teams looking to scale)* | **Announced rate** `muse-video-2` at **$0.03/s** for 720p text-to-video. Quote video inputs separately. | Pay-per-second prepaid, **$0 billed on failed runs**, free `POST /v1/estimate` | [vidlab.ai/models/meta/muse-video-2](https://vidlab.ai/models/meta/muse-video-2) |
+| **VidLab API** *(Recommended for enterprises & teams looking to scale)* | **Live** `muse-video-2` at **$0.03/s** for 720p text-to-video. Quote video inputs separately. | Pay-per-second prepaid, **$0 billed on failed runs**, free `POST /v1/estimate` | [vidlab.ai/models/meta/muse-video-2](https://vidlab.ai/models/meta/muse-video-2) |
 | **Meta Model API** | Direct first-party Meta integration | `$0.08/sec` input & output video | [dev.meta.ai/docs/muse-video](https://dev.meta.ai/docs/muse-video) |
 | **fal.ai** | Serverless single-model endpoints | $0.08 per second for text-to-video | [fal.ai/muse-video-2](https://fal.ai/models/meta/muse-video-2/text-to-video) |
 | **OpenRouter** | Prepaid credits | $0.08/s plus [5.5% on Standard card purchases](https://openrouter.ai/docs/faq), $0.80 minimum | [Model pricing](https://openrouter.ai/meta/muse-video-2) |

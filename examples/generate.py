@@ -31,7 +31,7 @@ def main():
     if not args.submit:
         return
 
-    # The announced text rate is $0.03/s. Stop if the live quote is higher.
+    # The verified text rate is $0.03/s. Stop if the live quote is higher.
     if not 0 < price <= 0.30:
         raise SystemExit("Outside the USD 0.30 budget. Nothing submitted.")
     auth = {"Authorization": f"Bearer {os.environ['VIDLAB_API_KEY']}"}
