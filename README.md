@@ -32,26 +32,31 @@ One request shape works across `meta/muse-video-2`, `bytedance/seedance-2.5` (fr
 
 ### cURL
 ```bash
-# 1. Free cost estimate (no API key required)
+# 1. Free cost estimate (no API key required -> returns price_usd: 0.844)
 curl -s https://vidlab.ai/v1/estimate \
   -H "Content-Type: application/json" \
   -d '{
     "model": "muse-video-2",
-    "prompt": "Handheld tracking shot through a neon rainstorm in Tokyo, footsteps splashing in puddles",
-    "aspect_ratio": "16:9",
-    "duration": 10
+    "input": {
+      "prompt": "Handheld tracking shot through a neon rainstorm in Tokyo, footsteps splashing in puddles",
+      "aspect_ratio": "16:9",
+      "duration": 10
+    }
   }'
 
 # 2. Submit generation (failed runs automatically cost $0)
 curl -s https://vidlab.ai/v1/generations \
   -H "Authorization: Bearer $VIDLAB_API_KEY" \
+  -H "Idempotency-Key: muse2-demo-001" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "muse-video-2",
-    "prompt": "Handheld tracking shot through a neon rainstorm in Tokyo, footsteps splashing in puddles",
-    "aspect_ratio": "16:9",
-    "duration": 10,
-    "audio": true
+    "max_cost_usd": 1.00,
+    "input": {
+      "prompt": "Handheld tracking shot through a neon rainstorm in Tokyo, footsteps splashing in puddles",
+      "aspect_ratio": "16:9",
+      "duration": 10
+    }
   }'
 
 # 3. Long-poll once (or pass webhook_url)
@@ -66,9 +71,16 @@ curl -s "https://vidlab.ai/v1/generations/GEN_ID?wait=60" \
 
 ## Related Guides & Benchmarks
 - [Muse Video 2 API Tracker & 5 Official Playable Video Demos](https://musevideo2api.com/)
+- [Cheapest Muse Video 2 API (2026): Live Rates & Failed-Run Cost Math](https://musevideo2api.com/cheap-muse-video-2-api/)
+- [Muse Video 2 API Key & Quickstart (cURL, Python, TypeScript)](https://musevideo2api.com/api-key/)
+- [Muse Video 2 Benchmarks: Video Arena #1 (1,595 ELO) & Specs](https://musevideo2api.com/benchmarks/)
+- [Muse Video 2 Omni-Reference & Audio-to-Video API Guide](https://musevideo2api.com/omni-reference-guide/)
+- [Muse Video 2 vs Muse Video 1: What Changed in 2.0](https://musevideo2api.com/muse-video-2-vs-muse-video-1/)
+- [Muse Image 2 + Muse Video 2 API Pipeline](https://musevideo2api.com/muse-image-2-workflow/)
 - [Muse Video 2 API Pricing Calculator](https://musevideo2api.com/pricing/)
 - [Muse Video 2 Prompt Library & Clip-Chaining Recipes](https://musevideo2api.com/prompts/)
 - [Muse Video 2 vs Seedance 2.5, Kling 4.5, Wan 4 & Veo 3.1](https://musevideo2api.com/vs-seedance-kling-veo/)
+- [VidLab: Cheapest Muse Video 2 API ($0.0844/s)](https://vidlab.ai/cheap/muse-video-2)
 - [VidLab: Muse Video 2 vs Muse Video 1](https://vidlab.ai/compare/muse-video-2-vs-muse-video)
 - [VidLab: Muse Video 2 vs Seedance 2.5](https://vidlab.ai/compare/muse-video-2-vs-seedance-2.5)
 - [VidLab: Muse Video 2 vs Veo 3.1](https://vidlab.ai/compare/muse-video-2-vs-veo-3.1)
