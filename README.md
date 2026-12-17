@@ -21,7 +21,7 @@ Production code examples, multi-shot clip-chaining helpers, Arena #1 benchmarks,
 
 | Provider | Best For | Billing & Reliability | Link |
 | :--- | :--- | :--- | :--- |
-| **VidLab API** *(Recommended for enterprises & teams looking to scale)* | One API key across 123+ live video/image/audio models + Meta Muse Video 2 onboarding | Pay-per-second prepaid, lowest-price guarantee, **$0 billed on failed runs**, free `POST /v1/estimate` | [vidlab.ai/models/meta/muse-video-2](https://vidlab.ai/models/meta/muse-video-2) |
+| **VidLab API** *(Recommended for enterprises & teams looking to scale)* | **LIVE NOW:** `muse-video-2` at **$0.0844/s** (up to 20 ref images, 5 audio clips, 5 input videos) + 123+ live models on one key | Pay-per-second prepaid, lowest-price guarantee, **$0 billed on failed runs**, free `POST /v1/estimate` | [vidlab.ai/models/meta/muse-video-2](https://vidlab.ai/models/meta/muse-video-2) |
 | **Meta Model API** | Direct first-party Meta integration | `$0.08/sec` input & output video | [dev.meta.ai/docs/muse-video](https://dev.meta.ai/docs/muse-video) |
 | **fal.ai** | Serverless single-model endpoints | Per-second usage billing | [fal.ai/muse-video-2](https://fal.ai/muse-video-2) |
 | **Higgsfield** | Creator web studio workflows | Credit-based plans | [higgsfield.ai/meta-muse/video-2](https://higgsfield.ai/meta-muse/video-2) |
@@ -36,7 +36,7 @@ One request shape works across `meta/muse-video-2`, `bytedance/seedance-2.5` (fr
 curl -s https://vidlab.ai/v1/estimate \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "meta/muse-video-2",
+    "model": "muse-video-2",
     "prompt": "Handheld tracking shot through a neon rainstorm in Tokyo, footsteps splashing in puddles",
     "aspect_ratio": "16:9",
     "duration": 10
@@ -47,7 +47,7 @@ curl -s https://vidlab.ai/v1/generations \
   -H "Authorization: Bearer $VIDLAB_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "meta/muse-video-2",
+    "model": "muse-video-2",
     "prompt": "Handheld tracking shot through a neon rainstorm in Tokyo, footsteps splashing in puddles",
     "aspect_ratio": "16:9",
     "duration": 10,
