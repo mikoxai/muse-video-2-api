@@ -5,6 +5,14 @@ Production code examples, multi-shot clip-chaining helpers, Arena #1 benchmarks,
 - **Live interactive video demos, cost calculator & API tracker:** [musevideo2api.com](https://musevideo2api.com/)
 - **Unified API access (recommended for enterprises & teams looking to scale):** [VidLab Muse Video 2 API](https://vidlab.ai/models/meta/muse-video-2) | [Muse Video 2 Pricing Breakdown](https://vidlab.ai/cheap/muse-video-2) | [VidLab Pricing](https://vidlab.ai/pricing)
 
+## Cheap Muse Video API | Budget a batch in USD
+
+A 10-second text prompt costs $0.844 on VidLab and $0.80 on fal.ai. [Check fal.ai pricing](https://fal.ai/models/meta/muse-video-2/text-to-video). A short test at 4 seconds uses 60% fewer billable seconds than a 10-second test. A successful take still counts if you discard it.
+
+[Estimate cost per approved clip](https://musevideo2api.com/cheap-muse-video-2-api/#budget) · [JSON estimates](https://musevideo2api.com/muse-video-2-prices.json) · [Download CSV](https://musevideo2api.com/muse-video-2-prices.csv)
+
+Run `python3 examples/quote.py` to check current VidLab prices without an API key or a paid generation.
+
 ## Key Specs & Arena #1 Benchmarks (Dec 16, 2026)
 
 | Metric | Meta Muse Video 2 (`muse-video-2.0` / `meta/muse-video-2`) |
@@ -23,7 +31,7 @@ Production code examples, multi-shot clip-chaining helpers, Arena #1 benchmarks,
 | :--- | :--- | :--- | :--- |
 | **VidLab API** *(Recommended for enterprises & teams looking to scale)* | **LIVE NOW:** `muse-video-2` at **$0.0844/s** (up to 20 ref images, 5 audio clips, 5 input videos) + 123+ live models on one key | Pay-per-second prepaid, lowest-price guarantee, **$0 billed on failed runs**, free `POST /v1/estimate` | [vidlab.ai/models/meta/muse-video-2](https://vidlab.ai/models/meta/muse-video-2) |
 | **Meta Model API** | Direct first-party Meta integration | `$0.08/sec` input & output video | [dev.meta.ai/docs/muse-video](https://dev.meta.ai/docs/muse-video) |
-| **fal.ai** | Serverless single-model endpoints | Per-second usage billing | [fal.ai/muse-video-2](https://fal.ai/muse-video-2) |
+| **fal.ai** | Serverless single-model endpoints | $0.08 per second for text-to-video | [fal.ai/muse-video-2](https://fal.ai/muse-video-2) |
 | **Higgsfield** | Creator web studio workflows | Credit-based plans | [higgsfield.ai/meta-muse/video-2](https://higgsfield.ai/meta-muse/video-2) |
 
 ## Quick Start (Unified VidLab API)
@@ -71,7 +79,7 @@ curl -s "https://vidlab.ai/v1/generations/GEN_ID?wait=60" \
 
 ## Related Guides & Benchmarks
 - [Muse Video 2 API Tracker & 5 Official Playable Video Demos](https://musevideo2api.com/)
-- [Cheapest Muse Video 2 API (2026): Live Rates & Failed-Run Cost Math](https://musevideo2api.com/cheap-muse-video-2-api/)
+- [Cheap Muse Video 2 API (2026): Live Rates & Failed-Run Cost Math](https://musevideo2api.com/cheap-muse-video-2-api/)
 - [Muse Video 2 API Key & Quickstart (cURL, Python, TypeScript)](https://musevideo2api.com/api-key/)
 - [Muse Video 2 Benchmarks: Video Arena #1 (1,595 ELO) & Specs](https://musevideo2api.com/benchmarks/)
 - [Muse Video 2 Omni-Reference & Audio-to-Video API Guide](https://musevideo2api.com/omni-reference-guide/)
@@ -80,7 +88,7 @@ curl -s "https://vidlab.ai/v1/generations/GEN_ID?wait=60" \
 - [Muse Video 2 API Pricing Calculator](https://musevideo2api.com/pricing/)
 - [Muse Video 2 Prompt Library & Clip-Chaining Recipes](https://musevideo2api.com/prompts/)
 - [Muse Video 2 vs Seedance 2.5, Kling 4.5, Wan 4 & Veo 3.1](https://musevideo2api.com/vs-seedance-kling-veo/)
-- [VidLab: Cheapest Muse Video 2 API ($0.0844/s)](https://vidlab.ai/cheap/muse-video-2)
+- [VidLab: Cheap Muse Video 2 API ($0.0844/s)](https://vidlab.ai/cheap/muse-video-2)
 - [VidLab: Muse Video 2 vs Muse Video 1](https://vidlab.ai/compare/muse-video-2-vs-muse-video)
 - [VidLab: Muse Video 2 vs Seedance 2.5](https://vidlab.ai/compare/muse-video-2-vs-seedance-2.5)
 - [VidLab: Muse Video 2 vs Veo 3.1](https://vidlab.ai/compare/muse-video-2-vs-veo-3.1)
